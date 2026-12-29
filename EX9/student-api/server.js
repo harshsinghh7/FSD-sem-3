@@ -52,6 +52,21 @@ app.put("/students/:id", async (req, res) => {
   }
 });
 
+// DELETE /students/:id - Delete a student by ID
+app.delete("/students/:id", async (req, res) => {
+  try {
+    const deletedStudent = await Student.findByIdAndDelete(req.params.id);
+
+    if (!deletedStudent) {
+      return res.status(404).json({ message: "Student not found" });
+    }
+
+    res.status(200).json({ message: "Student deleted successfully" });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
+
 // Start server after MongoDB connection is established
 mongoose.connection.once("open", () => {
   app.listen(PORT, () => {
