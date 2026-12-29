@@ -13,6 +13,16 @@ mongoose.connect("mongodb://127.0.0.1:27017/studentDB")
   .then(() => console.log("MongoDB connected successfully"))
   .catch((error) => console.error("MongoDB connection error:", error));
 
+// POST /students - Add a new student
+app.post("/students", async (req, res) => {
+  try {
+    const student = await Student.create(req.body);
+    res.status(201).json(student);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
+
 // Start server after MongoDB connection is established
 mongoose.connection.once("open", () => {
   app.listen(PORT, () => {
