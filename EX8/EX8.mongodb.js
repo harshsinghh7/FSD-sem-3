@@ -17,3 +17,9 @@ db.students.find();
 
 // 4. Find students older than 20 years
 db.students.find({ age: { $gt: 20 } });
+
+// 5. Update Diya's age to 22 using $set
+db.students.updateOne(
+  { name: "Diya" },
+  { $set: { age: 22 } }
+);
