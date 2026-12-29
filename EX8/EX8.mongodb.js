@@ -23,3 +23,9 @@ db.students.updateOne(
   { name: "Diya" },
   { $set: { age: 22 } }
 );
+
+// 6. Delete the record for Meera
+db.students.deleteOne({ name: "Meera" });
+
+// 7. Verify the final collection contents
+db.students.find();
