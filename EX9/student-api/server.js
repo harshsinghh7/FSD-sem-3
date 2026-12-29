@@ -23,6 +23,16 @@ app.post("/students", async (req, res) => {
   }
 });
 
+// GET /students - Retrieve all students
+app.get("/students", async (req, res) => {
+  try {
+    const students = await Student.find();
+    res.status(200).json(students);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 // Start server after MongoDB connection is established
 mongoose.connection.once("open", () => {
   app.listen(PORT, () => {
