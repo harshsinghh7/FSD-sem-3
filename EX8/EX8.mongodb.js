@@ -11,3 +11,9 @@ db.students.insertMany([
   { name: "Meera", age: 20, course: "B.Tech CSE", city: "Meerut" },
   { name: "Rohan", age: 23, course: "BCA",        city: "Ghaziabad" }
 ]);
+
+// 3. Display all student records
+db.students.find();
+
+// 4. Find students older than 20 years
+db.students.find({ age: { $gt: 20 } });
